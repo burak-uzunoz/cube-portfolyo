@@ -304,9 +304,19 @@
             align-items: center;
             justify-content: center;
             gap: 80px;
-            padding: 0 60px;
-            overflow: hidden;
+            padding: 0 60px 0 60px;
+            overflow: visible;
             z-index: 1;
+        }
+        #hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--yellow), var(--red), var(--orange), transparent);
+            z-index: 5;
         }
 
         .hero-bg-grid {
@@ -592,6 +602,212 @@
             box-shadow: none !important;
             border-color: transparent !important;
             opacity: 0;
+        }
+
+        /* ── EXPLOSION ── */
+        .explosion-particle {
+            position: absolute;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+        .ep-cube {
+            width: 100%; height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        .ep-face {
+            position: absolute;
+            width: 100%; height: 100%;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,.18);
+            backface-visibility: visible;
+            overflow: hidden;
+        }
+        .ep-shine {
+            position: absolute;
+            inset: 0;
+            border-radius: 7px;
+            background: linear-gradient(135deg, rgba(255,255,255,.28) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .ep-face .particle-logo {
+            position: absolute;
+            inset: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .ep-face .particle-logo svg { width: 55%; height: 55%; }
+        .ep-corner-light {
+            position: absolute;
+            width: 3px; height: 3px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .ep-shadow {
+            position: absolute;
+            width: 180%; height: 50%;
+            bottom: -35%; left: -40%;
+            border-radius: 50%;
+            background: rgba(0,0,0,.45);
+            filter: blur(6px);
+            opacity: 0;
+            transition: opacity .5s;
+        }
+        .explosion-particle.settled .ep-shadow { opacity: 1; }
+
+        .rainbow-beam {
+            position: absolute;
+            width: 6px;
+            border-radius: 30px;
+            pointer-events: none;
+            background: linear-gradient(to top,
+                rgba(255,255,255,1),
+                rgba(255,0,0,.95),
+                rgba(255,165,0,.95),
+                rgba(255,255,0,.95),
+                rgba(0,200,0,.95),
+                rgba(0,100,255,.95),
+                rgba(130,0,255,.95),
+                transparent);
+            filter: blur(3px);
+            animation: beamShoot 1.6s ease-out forwards;
+        }
+        @keyframes beamShoot {
+            0%   { width: 6px; opacity: 1; }
+            12%  { width: 50px; opacity: 1; }
+            35%  { width: 70px; opacity: .75; }
+            100% { width: 100px; opacity: 0; }
+        }
+        .rainbow-burst {
+            position: absolute;
+            width: 350px; height: 350px;
+            margin-left: -175px; margin-top: -175px;
+            border-radius: 50%;
+            pointer-events: none;
+            background: conic-gradient(from 0deg,
+                rgba(255,0,0,.5),
+                rgba(255,165,0,.5),
+                rgba(255,255,0,.5),
+                rgba(0,200,0,.5),
+                rgba(0,100,255,.5),
+                rgba(130,0,255,.5),
+                rgba(255,0,0,.5));
+            filter: blur(15px);
+            animation: burstGrow 1.1s ease-out forwards;
+        }
+        @keyframes burstGrow {
+            0%   { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        .explosion-flash {
+            position: absolute;
+            width: 200px; height: 200px;
+            margin-left: -100px; margin-top: -100px;
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(255,255,255,1), rgba(255,255,255,.5) 30%, transparent 70%);
+            animation: flashPop .6s ease-out forwards;
+        }
+        @keyframes flashPop {
+            0%   { transform: scale(.15); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        .ground-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,.4);
+            pointer-events: none;
+            animation: ringExpand 1s ease-out forwards;
+        }
+        @keyframes ringExpand {
+            0%   { width: 20px; height: 10px; margin-left: -10px; margin-top: -5px; opacity: 1; }
+            100% { width: 600px; height: 120px; margin-left: -300px; margin-top: -60px; opacity: 0; }
+        }
+        @keyframes cubeRebuild {
+            0%   { opacity: 0; filter: brightness(3); }
+            50%  { opacity: 1; filter: brightness(1.4); }
+            100% { opacity: 1; filter: brightness(1); }
+        }
+        @keyframes heroShake {
+            0%, 100% { transform: translate(0,0); }
+            10% { transform: translate(-4px, 2px); }
+            20% { transform: translate(3px, -3px); }
+            30% { transform: translate(-2px, 4px); }
+            40% { transform: translate(4px, -1px); }
+            50% { transform: translate(-3px, 2px); }
+            60% { transform: translate(2px, -2px); }
+            70% { transform: translate(-1px, 3px); }
+            80% { transform: translate(3px, -1px); }
+            90% { transform: translate(-2px, 1px); }
+        }
+
+        .rainbow-beam {
+            position: absolute;
+            width: 4px;
+            border-radius: 30px;
+            pointer-events: none;
+            background: linear-gradient(to top,
+                rgba(255,255,255,1),
+                rgba(255,0,0,.9),
+                rgba(255,165,0,.9),
+                rgba(255,255,0,.9),
+                rgba(0,200,0,.9),
+                rgba(0,100,255,.9),
+                rgba(130,0,255,.9),
+                transparent);
+            filter: blur(4px);
+            animation: beamShoot 1.4s ease-out forwards;
+        }
+        @keyframes beamShoot {
+            0%   { width: 4px; opacity: 1; }
+            15%  { width: 40px; opacity: 1; }
+            40%  { width: 60px; opacity: .7; }
+            100% { width: 90px; opacity: 0; }
+        }
+
+        .rainbow-burst {
+            position: absolute;
+            width: 320px; height: 320px;
+            margin-left: -160px; margin-top: -160px;
+            border-radius: 50%;
+            pointer-events: none;
+            background: conic-gradient(from 0deg,
+                rgba(255,0,0,.45),
+                rgba(255,165,0,.45),
+                rgba(255,255,0,.45),
+                rgba(0,200,0,.45),
+                rgba(0,100,255,.45),
+                rgba(130,0,255,.45),
+                rgba(255,0,0,.45));
+            filter: blur(12px);
+            animation: burstGrow 1s ease-out forwards;
+        }
+        @keyframes burstGrow {
+            0%   { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        .explosion-flash {
+            position: absolute;
+            width: 160px; height: 160px;
+            margin-left: -80px; margin-top: -80px;
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(255,255,255,.95), transparent 70%);
+            animation: flashPop .5s ease-out forwards;
+        }
+        @keyframes flashPop {
+            0%   { transform: scale(.2); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        @keyframes cubeRebuild {
+            0%   { opacity: 0; filter: brightness(3); }
+            50%  { opacity: 1; filter: brightness(1.4); }
+            100% { opacity: 1; filter: brightness(1); }
         }
 
         /* Cube UI */
@@ -1997,7 +2213,7 @@
         // ══════════════════════════════════════════════════
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
-        const PCOLS = ['#FF5800', '#0051A2', '#FFD500', '#009B48', '#C41E3A'];
+        const BGCOLS = ['#FF5800', '#0051A2', '#FFD500', '#009B48', '#C41E3A'];
         function resizeCanvas() { canvas.width = innerWidth; canvas.height = innerHeight; }
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
@@ -2008,7 +2224,7 @@
                 this.x = Math.random() * canvas.width;
                 this.y = rand ? Math.random() * canvas.height : canvas.height + 10;
                 this.sz = Math.random() * 7 + 2;
-                this.col = PCOLS[Math.floor(Math.random() * PCOLS.length)];
+                this.col = BGCOLS[Math.floor(Math.random() * BGCOLS.length)];
                 this.vx = (Math.random() - .5) * .5;
                 this.vy = -(Math.random() * .45 + .1);
                 this.rot = Math.random() * Math.PI * 2;
@@ -2201,6 +2417,203 @@
 
         function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
+        // ══════════════════════════════════════════════════
+        //  EXPLOSION SYSTEM
+        // ══════════════════════════════════════════════════
+        const PCOLS = [
+            { rgb:'196,30,58',   glow:'rgba(196,30,58,.6)',  logo: LOGOS.right  },
+            { rgb:'255,88,0',    glow:'rgba(255,88,0,.6)',    logo: LOGOS.left   },
+            { rgb:'0,81,162',    glow:'rgba(0,81,162,.6)',    logo: LOGOS.back   },
+            { rgb:'0,155,72',    glow:'rgba(0,155,72,.6)',    logo: LOGOS.front  },
+            { rgb:'255,213,0',   glow:'rgba(255,213,0,.6)',   logo: LOGOS.bottom },
+            { rgb:'255,255,255', glow:'rgba(255,255,255,.5)', logo: LOGOS.top    },
+        ];
+        let eParts=[], eCont=null, eRAF=null, cubeDead=false;
+
+        class EPart {
+            constructor(col, cx, cy, floorY) {
+                this.sz = 22 + Math.random()*6;
+                const hs = this.sz / 2;
+                this.x = cx - hs + (Math.random()-.5)*18;
+                this.y = cy - hs + (Math.random()-.5)*18;
+                this.vx = (Math.random()-.5)*40;
+                this.vy = -(12 + Math.random()*16);
+                this.rx = Math.random()*360;
+                this.ry = Math.random()*360;
+                this.rz = Math.random()*360;
+                this.vrx = (Math.random()-.5)*24;
+                this.vry = (Math.random()-.5)*24;
+                this.vrz = (Math.random()-.5)*24;
+                this.op = 1;
+                this.floorY = floorY - this.sz - 5 - Math.random()*35;
+                this.stopped = false;
+                this.settledTilt = 18 + Math.random()*14;
+
+                // Outer: position only
+                this.el = document.createElement('div');
+                this.el.className = 'explosion-particle';
+                this.el.style.cssText = `width:${this.sz}px;height:${this.sz}px;`;
+
+                // Inner: 3D rotation
+                this.cubeInner = document.createElement('div');
+                this.cubeInner.className = 'ep-cube';
+
+                // 6 faces → glassmorphism cube, 3 yüzde logo
+                const faces = [
+                    { t:`translateZ(${hs}px)`, o:.7, logo:true },                     // front
+                    { t:`rotateY(180deg) translateZ(${hs}px)`, o:.45 },                // back
+                    { t:`rotateY(90deg) translateZ(${hs}px)`, o:.6, logo:true },       // right
+                    { t:`rotateY(-90deg) translateZ(${hs}px)`, o:.6 },                 // left
+                    { t:`rotateX(90deg) translateZ(${hs}px)`, o:.65, logo:true },      // top
+                    { t:`rotateX(-90deg) translateZ(${hs}px)`, o:.35 },                // bottom
+                ];
+                faces.forEach(fd => {
+                    const face = document.createElement('div');
+                    face.className = 'ep-face';
+                    face.style.cssText =
+                        `transform:${fd.t};`+
+                        `background:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(${col.rgb},${fd.o}) 40%,rgba(0,0,0,.08) 100%);`+
+                        `box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 ${hs}px ${col.glow};`;
+                    if (fd.logo) {
+                        face.innerHTML = `<div class="particle-logo">${col.logo}</div>`;
+                    }
+                    this.cubeInner.appendChild(face);
+                });
+
+                this.el.appendChild(this.cubeInner);
+
+                // Shadow
+                this.shadow = document.createElement('div');
+                this.shadow.className = 'ep-shadow';
+                this.el.appendChild(this.shadow);
+            }
+            tick() {
+                if (!this.stopped) {
+                    this.vy += 0.55;
+                    this.vx *= 0.993;
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.rx += this.vrx; this.ry += this.vry; this.rz += this.vrz;
+                    if (this.y >= this.floorY) {
+                        this.y = this.floorY;
+                        if (Math.abs(this.vy) > 1.5) {
+                            this.vy = -Math.abs(this.vy)*0.25;
+                        } else {
+                            this.stopped = true;
+                            this.vy=0; this.vx=0;
+                            this.vrx=0; this.vry=0; this.vrz=0;
+                            this.el.classList.add('settled');
+                        }
+                        this.vx *= 0.5;
+                        this.vrx *= 0.35; this.vry *= 0.35; this.vrz *= 0.35;
+                    }
+                    this.el.style.transform = `translate(${this.x}px,${this.y}px)`;
+                    this.cubeInner.style.transform = `rotateX(${this.rx}deg) rotateY(${this.ry}deg) rotateZ(${this.rz}deg)`;
+                    return false; // still moving
+                } else {
+                    this.rx += (this.settledTilt - this.rx) * 0.08;
+                    this.rz += (0 - this.rz) * 0.08;
+                    const done = Math.abs(this.rx - this.settledTilt) < 0.5 && Math.abs(this.rz) < 0.5;
+                    if (done) { this.rx = this.settledTilt; this.rz = 0; }
+                    this.el.style.transform = `translate(${this.x}px,${this.y}px)`;
+                    this.cubeInner.style.transform = `rotateX(${this.rx}deg) rotateY(${this.ry}deg) rotateZ(${this.rz}deg)`;
+                    return done; // true = settled & aligned
+                }
+            }
+        }
+
+        function triggerExplosion() {
+            const hero = document.getElementById('hero');
+            const vp = document.querySelector('.cube-viewport');
+            if (!hero || !vp || cubeDead) return;
+            cubeDead = true;
+
+            const hr = hero.getBoundingClientRect();
+            const vr = vp.getBoundingClientRect();
+            const cx = vr.left - hr.left + vr.width/2;
+            const cy = vr.top - hr.top + vr.height/2;
+            const heroH = hero.offsetHeight;
+
+            eCont = document.createElement('div');
+            eCont.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:10;overflow:hidden;';
+            hero.appendChild(eCont);
+
+            // Screen shake
+            hero.style.animation = 'heroShake .4s ease-out';
+            setTimeout(() => { hero.style.animation = ''; }, 450);
+
+            // Rainbow beam
+            const beam = document.createElement('div');
+            beam.className = 'rainbow-beam';
+            beam.style.cssText = `left:${cx}px;bottom:${heroH-cy}px;height:${cy}px;`;
+            eCont.appendChild(beam);
+
+            // Rainbow burst
+            const burst = document.createElement('div');
+            burst.className = 'rainbow-burst';
+            burst.style.cssText = `left:${cx}px;top:${cy}px;`;
+            eCont.appendChild(burst);
+
+            // White flash
+            const flash = document.createElement('div');
+            flash.className = 'explosion-flash';
+            flash.style.cssText = `left:${cx}px;top:${cy}px;`;
+            eCont.appendChild(flash);
+
+            // Ground ring
+            const ring = document.createElement('div');
+            ring.className = 'ground-ring';
+            ring.style.cssText = `left:${cx}px;top:${heroH-40}px;`;
+            eCont.appendChild(ring);
+
+            // 50 logolu 3D küp (performans için optimize)
+            eParts = [];
+            for (let i = 0; i < 50; i++) {
+                const p = new EPart(PCOLS[i % PCOLS.length], cx, cy, heroH);
+                eParts.push(p);
+                eCont.appendChild(p.el);
+            }
+
+            // Cube vanish
+            cubeScene.style.transition = 'filter .15s';
+            cubeScene.style.filter = 'brightness(4)';
+            setTimeout(() => {
+                cubeScene.style.transition = 'opacity .25s';
+                cubeScene.style.opacity = '0';
+                setTimeout(() => {
+                    cubeScene.style.display = 'none';
+                    cubeScene.style.filter = '';
+                    cubeScene.style.transition = '';
+                }, 300);
+            }, 180);
+
+            // Physics — tümü yerleşince loop biter, küpler kalır
+            (function loop() {
+                let allDone = true;
+                eParts.forEach(p => { if (!p.tick()) allDone = false; });
+                if (!allDone) eRAF = requestAnimationFrame(loop);
+                else eRAF = null;
+            })();
+        }
+
+        function cleanExplosion() {
+            if (eRAF) cancelAnimationFrame(eRAF);
+            if (eCont) eCont.remove();
+            eParts=[]; eCont=null;
+        }
+
+        function restoreCube() {
+            cleanExplosion();
+            cubeDead = false;
+            cubeScene.style.display = '';
+            cubeScene.style.opacity = '0';
+            cubeScene.style.animation = 'cubeRebuild .5s ease-out forwards';
+            void cubeScene.offsetHeight;
+            cubeScene.style.opacity = '1';
+            buildCube();
+            setTimeout(() => { cubeScene.style.animation = ''; }, 550);
+        }
+
         function setStatus(txt) {
             const el = document.getElementById('cubeStatus');
             if (el) el.textContent = txt;
@@ -2216,6 +2629,7 @@
         // ── Scramble ─────────────────────────────────────
         async function scramble(n = 14, ms = 185) {
             if (busy) return;
+            if (cubeDead) { restoreCube(); await sleep(500); }
             busy = true; setBtnsDisabled(true);
             setStatus('Scrambling...');
             history = [];
@@ -2246,6 +2660,7 @@
             history = [];
             busy = false; setBtnsDisabled(false);
             setStatus('Solved! ✓');
+            setTimeout(() => triggerExplosion(), 900);
         }
 
         async function startScrambleSolve(n = 10, ms = 360) {
@@ -2265,12 +2680,17 @@
 
         // Buttons
         document.getElementById('btnScramble').addEventListener('click', () => {
-            if (history.length > 0) return; // Only scramble if currently solved or at start
+            if (busy) return;
+            if (cubeDead) { restoreCube(); setTimeout(() => scramble(14, 200), 500); return; }
+            if (history.length > 0) return;
             manualMode = true; clearTimeout(manualTimer);
             manualTimer = setTimeout(() => { manualMode = false; }, 15000);
             scramble(14, 200);
         });
         document.getElementById('btnSolve').addEventListener('click', () => {
+            if (busy) return;
+            if (cubeDead) { restoreCube(); return; }
+            if (!history.length) return;
             manualMode = true; clearTimeout(manualTimer);
             manualTimer = setTimeout(() => { manualMode = false; }, 15000);
             solve(380);
