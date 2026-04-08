@@ -609,6 +609,7 @@
             position: absolute;
             pointer-events: none;
             will-change: transform, opacity;
+            transition: none;
         }
         .ep-cube {
             width: 100%; height: 100%;
@@ -2535,7 +2536,7 @@
             const heroH = hero.offsetHeight;
 
             eCont = document.createElement('div');
-            eCont.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:10;overflow:hidden;';
+            eCont.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:10;overflow:visible;';
             hero.appendChild(eCont);
 
             // Screen shake
